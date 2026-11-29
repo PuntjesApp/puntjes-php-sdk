@@ -592,6 +592,26 @@ final class LiveApiTest extends TestCase
         self::assertSame(3250, $retry?->getAmountLeftCents());
     }
 
+    public function test_undo_gift_card_redeem_puts_the_amount_back(): void
+    {
+        Live::requireOperation('redeemGiftCard');
+        Live::requireOperation('undoGiftCardRedeem');
+        $redeem = new Models\RedeemGiftCardApiData;
+        $redeem->setCode(Live::giftCard());
+        $redeem->setAmountCents(500);
+        $redeem->setIdempotencyKey(Live::runId().'-redeem-undo');
+        $redeemed = self::client()->giftCards()->redeem()->post($redeem)->wait()->getData();
+        $body = new Models\UndoGiftCardRedeemApiData;
+        $body->setCode(Live::giftCard());
+        $body->setIdempotencyKey($redeem->getIdempotencyKey());
+
+        $undone = self::client()->giftCards()->redeem()->undo()->post($body)->wait()->getData();
+        Live::hit(self::CLIENT, 'undoGiftCardRedeem');
+
+        self::assertNotNull($redeemed);
+        self::assertSame($redeemed->getAmountLeftCents() + 500, $undone?->getAmountLeftCents());
+    }
+
     public function test_load_blank_gift_card_once_for_one_key(): void
     {
         Live::requireOperation('loadGiftCard');
