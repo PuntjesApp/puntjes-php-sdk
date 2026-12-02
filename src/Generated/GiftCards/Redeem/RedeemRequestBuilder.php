@@ -8,6 +8,7 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
+use Puntjes\Generated\GiftCards\Redeem\Undo\UndoRequestBuilder;
 use Puntjes\Generated\Models\ErrorResponse;
 use Puntjes\Generated\Models\RedeemGiftCardApiData;
 
@@ -16,6 +17,13 @@ use Puntjes\Generated\Models\RedeemGiftCardApiData;
 */
 class RedeemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The undo property
+    */
+    public function undo(): UndoRequestBuilder {
+        return new UndoRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Instantiates a new RedeemRequestBuilder and sets the default values.
      * @param array<string, mixed>|string $pathParametersOrRawUrl Path parameters for the request or a String representing the raw URL.
