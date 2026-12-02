@@ -37,6 +37,8 @@ enum ErrorCode: string
     case GiftCardCancelled = 'GIFT_CARD_CANCELLED';
     case GiftCardEnded = 'GIFT_CARD_ENDED';
     case GiftCardNotFound = 'GIFT_CARD_NOT_FOUND';
+    case GiftCardRedeemUndone = 'GIFT_CARD_REDEEM_UNDONE';
+    case GiftCardRedeemUndoNotAllowed = 'GIFT_CARD_REDEEM_UNDO_NOT_ALLOWED';
     case GiftCardUndoNotAllowed = 'GIFT_CARD_UNDO_NOT_ALLOWED';
     case IdempotencyKeyConflict = 'IDEMPOTENCY_KEY_CONFLICT';
     case IdentifierDuplicate = 'IDENTIFIER_DUPLICATE';
@@ -108,6 +110,8 @@ enum ErrorCode: string
             self::GiftCardCancelled => 422,
             self::GiftCardEnded => 422,
             self::GiftCardNotFound => 404,
+            self::GiftCardRedeemUndone => 422,
+            self::GiftCardRedeemUndoNotAllowed => 422,
             self::GiftCardUndoNotAllowed => 422,
             self::IdempotencyKeyConflict => 422,
             self::IdentifierDuplicate => 409,
