@@ -8,6 +8,13 @@ a breaking change waits for the next major, so `^1.0` is safe to pin and leave.
 From 2.0.0, [release-please](https://github.com/googleapis/release-please) writes new entries from the
 conventional commits. Moving from 1.x to 2.0: see [UPGRADING.md](UPGRADING.md).
 
+## [3.8.0](https://github.com/PuntjesApp/puntjes-php-sdk/compare/v3.7.1...v3.8.0) (2026-12-02)
+
+
+### Features
+
+* regenerate from puntjes-openapi v2.8.0 ([#91](https://github.com/PuntjesApp/puntjes-php-sdk/issues/91)) ([7b99247](https://github.com/PuntjesApp/puntjes-php-sdk/commit/7b99247c0970979d1672bcfc932963c355646d4a))
+
 ## [3.7.1](https://github.com/PuntjesApp/puntjes-php-sdk/compare/v3.7.0...v3.7.1) (2026-11-29)
 
 
