@@ -21,6 +21,11 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
     private ?array $branch_ids = null;
     
     /**
+     * @var array<string>|null $categories The product categories that give a stamp, one per unit of a product in them.
+    */
+    private ?array $categories = null;
+    
+    /**
      * @var array<int>|null $customer_group_ids The groups this campaign is for. Absent or empty means everyone.
     */
     private ?array $customer_group_ids = null;
@@ -36,9 +41,19 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
     private ?NthPurchaseCampaignConfigData_gift $gift = null;
     
     /**
+     * @var int|null $max_open_vouchers The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.
+    */
+    private ?int $max_open_vouchers = null;
+    
+    /**
      * @var int|null $min_amount The smallest purchase that counts, in cents.
     */
     private ?int $min_amount = null;
+    
+    /**
+     * @var array<CampaignProductRuleData>|null $products The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.
+    */
+    private ?array $products = null;
     
     /**
      * @var NthPurchaseCampaignConfigData_type|null $type Which shape this is.
@@ -78,6 +93,14 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the categories property value. The product categories that give a stamp, one per unit of a product in them.
+     * @return array<string>|null
+    */
+    public function getCategories(): ?array {
+        return $this->categories;
+    }
+
+    /**
      * Gets the customer_group_ids property value. The groups this campaign is for. Absent or empty means everyone.
      * @return array<int>|null
     */
@@ -108,6 +131,14 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
                 /** @var array<int>|null $val */
                 $this->setBranchIds($val);
             },
+            'categories' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setCategories($val);
+            },
             'customer_group_ids' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -118,7 +149,9 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
             },
             'every_n' => fn(ParseNode $n) => $o->setEveryN($n->getIntegerValue()),
             'gift' => fn(ParseNode $n) => $o->setGift($n->getObjectValue([NthPurchaseCampaignConfigData_gift::class, 'createFromDiscriminatorValue'])),
+            'max_open_vouchers' => fn(ParseNode $n) => $o->setMaxOpenVouchers($n->getIntegerValue()),
             'min_amount' => fn(ParseNode $n) => $o->setMinAmount($n->getIntegerValue()),
+            'products' => fn(ParseNode $n) => $o->setProducts($n->getCollectionOfObjectValues([CampaignProductRuleData::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getEnumValue(NthPurchaseCampaignConfigData_type::class)),
         ];
     }
@@ -132,11 +165,27 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the max_open_vouchers property value. The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.
+     * @return int|null
+    */
+    public function getMaxOpenVouchers(): ?int {
+        return $this->max_open_vouchers;
+    }
+
+    /**
      * Gets the min_amount property value. The smallest purchase that counts, in cents.
      * @return int|null
     */
     public function getMinAmount(): ?int {
         return $this->min_amount;
+    }
+
+    /**
+     * Gets the products property value. The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.
+     * @return array<CampaignProductRuleData>|null
+    */
+    public function getProducts(): ?array {
+        return $this->products;
     }
 
     /**
@@ -153,10 +202,13 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('branch_ids', $this->getBranchIds());
+        $writer->writeCollectionOfPrimitiveValues('categories', $this->getCategories());
         $writer->writeCollectionOfPrimitiveValues('customer_group_ids', $this->getCustomerGroupIds());
         $writer->writeIntegerValue('every_n', $this->getEveryN());
         $writer->writeObjectValue('gift', $this->getGift());
+        $writer->writeIntegerValue('max_open_vouchers', $this->getMaxOpenVouchers());
         $writer->writeIntegerValue('min_amount', $this->getMinAmount());
+        $writer->writeCollectionOfObjectValues('products', $this->getProducts());
         $writer->writeEnumValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -175,6 +227,14 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
     */
     public function setBranchIds(?array $value): void {
         $this->branch_ids = $value;
+    }
+
+    /**
+     * Sets the categories property value. The product categories that give a stamp, one per unit of a product in them.
+     * @param array<string>|null $value Value to set for the categories property.
+    */
+    public function setCategories(?array $value): void {
+        $this->categories = $value;
     }
 
     /**
@@ -202,11 +262,27 @@ class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the max_open_vouchers property value. The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.
+     * @param int|null $value Value to set for the max_open_vouchers property.
+    */
+    public function setMaxOpenVouchers(?int $value): void {
+        $this->max_open_vouchers = $value;
+    }
+
+    /**
      * Sets the min_amount property value. The smallest purchase that counts, in cents.
      * @param int|null $value Value to set for the min_amount property.
     */
     public function setMinAmount(?int $value): void {
         $this->min_amount = $value;
+    }
+
+    /**
+     * Sets the products property value. The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.
+     * @param array<CampaignProductRuleData>|null $value Value to set for the products property.
+    */
+    public function setProducts(?array $value): void {
+        $this->products = $value;
     }
 
     /**
